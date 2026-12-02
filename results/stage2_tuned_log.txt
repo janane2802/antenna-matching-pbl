@@ -1,0 +1,58 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version fc00235
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: fdff4b5
+		hdf5   -- Version: 1.10.10
+		          compiled against: HDF5 library version: 1.10.10
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_83
+		zlib   -- Version: 1.3
+		          compiled against: 1.3
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 85x91x47 --> 363545 FDTD cells 
+FDTD timestep is: 5.07057e-13 s; Nyquist rate: 290 timesteps @3.40028e+09 Hz
+Excitation signal length is: 5650 timesteps (2.86487e-09s)
+Max. number of timesteps: 80000 ( --> 14.1593 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: Box) detected in property: pec!
+Setup time: 0.322099 s
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        4s] Timestep:          504 || Speed:   42.9 MC/s (8.478e-03 s/TS) || Energy: ~2.99e-20 (- 0.00dB)
+[@        8s] Timestep:         1296 || Speed:   71.7 MC/s (5.070e-03 s/TS) || Energy: ~1.97e-16 (- 0.00dB)
+[@       12s] Timestep:         2160 || Speed:   75.2 MC/s (4.835e-03 s/TS) || Energy: ~3.69e-14 (- 0.00dB)
+[@       16s] Timestep:         3240 || Speed:   97.0 MC/s (3.748e-03 s/TS) || Energy: ~3.72e-13 (- 0.00dB)
+[@       20s] Timestep:         4320 || Speed:   94.4 MC/s (3.853e-03 s/TS) || Energy: ~4.78e-13 (- 0.00dB)
+Multithreaded Engine: Best performance found using 4 threads.
+[@       24s] Timestep:         5400 || Speed:   96.7 MC/s (3.761e-03 s/TS) || Energy: ~1.94e-13 (- 3.93dB)
+[@       28s] Timestep:         6480 || Speed:   96.9 MC/s (3.750e-03 s/TS) || Energy: ~3.86e-14 (-10.92dB)
+[@       32s] Timestep:         7560 || Speed:   96.7 MC/s (3.759e-03 s/TS) || Energy: ~8.32e-15 (-17.59dB)
+[@       36s] Timestep:         8640 || Speed:   95.7 MC/s (3.798e-03 s/TS) || Energy: ~6.35e-15 (-18.77dB)
+[@       40s] Timestep:         9720 || Speed:   97.9 MC/s (3.712e-03 s/TS) || Energy: ~1.55e-15 (-24.88dB)
+[@       44s] Timestep:        10800 || Speed:   97.9 MC/s (3.713e-03 s/TS) || Energy: ~1.13e-15 (-26.26dB)
+[@       48s] Timestep:        11890 || Speed:   98.7 MC/s (3.683e-03 s/TS) || Energy: ~7.82e-16 (-27.87dB)
+[@       53s] Timestep:        13032 || Speed:   98.3 MC/s (3.699e-03 s/TS) || Energy: ~2.28e-16 (-33.21dB)
+[@       57s] Timestep:        14112 || Speed:   97.1 MC/s (3.743e-03 s/TS) || Energy: ~1.51e-16 (-35.02dB)
+RunFDTD: end-criteria of -40.00dB reached after 14500 timesteps (-42.21dB)
+Time for 14500 iterations with 363545.00 cells : 58.70 sec
+Speed: 89.81 MCells/s 
+Mesh: 85 x 91 x 47 = 364 k cells, max res 2.97 mm, edge res 0.5 mm
+Port measurement plane 12.417 mm from the board edge, de-embedding 25.0 mm to the patch edge
+================================================================
+STAGE 2: openEMS edge-fed patch, reference plane at the patch edge
+================================================================
+Patch W x L             = 49.376 x 40.131 mm (Stage 1 L = 41.337 mm)
+Feed-line check at 2.400 GHz: Z0 = 50.76 +0.16j ohm, eps_reff = 1.8998, lambda_g = 90.63 mm
+Zin(2.400 GHz)          = 213.0 -38.8j ohm
+S11(2.400 GHz)          = -4.01 dB
+S11 minimum             = -4.15 dB at 2.4180 GHz (Zin = 118.1 -100.7j ohm)
+Re(Zin) peak            = 225.4 ohm at 2.3940 GHz
+Im(Zin) zero crossings  = 2.3954 GHz, 2.7546 GHz, 3.3542 GHz, 3.3989 GHz
+Resonance (Im Zin = 0 nearest Re peak) = 2.3954 GHz, offset from 2.4 GHz = -4.6 MHz
+Shift of S11 min from design: +18.0 MHz (+0.75 %)
+Stage 1 hand Rin = 244.8 ohm, S11 = -3.60 dB
+================================================================
+Saved results/stage2_tune1_patch_edge.s1p, stage2_tune1_s11.png, stage2_tune1_zin.png, stage2_tune1_summary.json

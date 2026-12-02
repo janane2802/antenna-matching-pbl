@@ -1,0 +1,93 @@
+==============================================================================
+STAGE 4: scikit-rf analysis on the openEMS antenna (tuned, L = 40.131 mm)
+==============================================================================
+Touchstone grid: 1.400-3.400 GHz, 1001 pts, step 2.0 MHz
+Antenna at 2.4 GHz: Zin = 213.02 -38.83j ohm
+MLine at 2.4 GHz: Z0 = 50.029 +0.019j ohm, eps_eff = 1.8920, lambda_g = 90.812 mm, loss = 0.234 dB/m
+Design lambda_g (Stage 1 hand) = 91.316 mm -> MLine is -0.55 % (stub lines electrically longer than designed)
+Topology check (ideal line, design lambda_g; ideal L/C): |S11| at 2.4 GHz should be ~ 0
+  L-net 1      : |S11| = 6.47e-16
+  L-net 2      : |S11| = 8.25e-16
+  Stub 1 open  : |S11| = 1.00e-15
+  Stub 1 short : |S11| = 4.71e-16
+  Stub 2 open  : |S11| = 6.21e-16
+  Stub 2 short : |S11| = 6.13e-16
+
+Performance at 2.4 GHz (nominal, ideal L/C, MLine stubs)
+Design           S11 dB     |G|   VSWR  Pacc %  ML dB  Pdel %    S11min dB @ GHz  BW MHz (grid) BW MHz (0.1MHz)
+Unmatched         -4.01  0.6303   4.41   60.27  2.199   60.27    -4.15 @ 2.4180           none            none
+L-net 1         -303.78  0.0000   1.00  100.00  0.000  100.00  -303.78 @ 2.4000          32.43           32.41
+L-net 2         -301.67  0.0000   1.00  100.00  0.000  100.00  -301.67 @ 2.4000          32.43           32.40
+Stub 1 open      -30.42  0.0301   1.06   99.91  0.004   99.44   -32.94 @ 2.3980          31.14           31.08
+Stub 1 short     -35.68  0.0165   1.03   99.97  0.001   99.71   -35.68 @ 2.4000          31.75           31.70
+Stub 2 open      -30.17  0.0310   1.06   99.90  0.004   99.40   -36.06 @ 2.3980          29.90           29.85
+Stub 2 short     -26.83  0.0456   1.10   99.79  0.009   99.04   -34.94 @ 2.3980          28.45           28.41
+
+L-network finite-Q at 2.4 GHz (Pdel = power reaching the antenna; loss in L/C is not radiated)
+Design    Case              S11 dB   VSWR  Pacc %  Pdel % net loss dB  BW MHz
+L-net 1   ideal            -303.78  1.000  100.00  100.00       0.000   32.41
+L-net 1   QL=60             -36.40  1.031   99.98   97.00       0.131   33.13
+L-net 1   QL=30             -30.51  1.061   99.91   94.12       0.259   33.84
+L-net 1   QC=100            -41.68  1.017   99.99   98.36       0.072   32.67
+L-net 1   QL=60, QC=100     -33.71  1.042   99.96   95.42       0.202   33.37
+L-net 1   QL=30, QC=100     -29.20  1.072   99.88   92.60       0.328   34.06
+L-net 2   ideal            -301.67  1.000  100.00  100.00       0.000   32.40
+L-net 2   QL=60             -35.59  1.034   99.97   96.71       0.144   32.91
+L-net 2   QL=30             -29.72  1.068   99.89   93.58       0.284   33.33
+L-net 2   QC=100            -40.78  1.018   99.99   98.18       0.079   32.89
+L-net 2   QL=60, QC=100     -32.89  1.046   99.95   94.96       0.222   33.38
+L-net 2   QL=30, QC=100     -28.41  1.079   99.86   91.91       0.360   33.79
+
+L-network tolerance at 2.4 GHz (ideal Q). k = multiplier on the nominal value
+  L-net 1: shunt C 0.501 pF, series L 6.116 nH
+    shunt  -5 %, series  -5 % : S11 =  -22.49 dB
+    shunt  -5 %, series  +0 % : S11 =  -27.64 dB
+    shunt  -5 %, series  +5 % : S11 =  -27.58 dB
+    shunt  +0 %, series  -5 % : S11 =  -26.73 dB
+    shunt  +0 %, series  +5 % : S11 =  -26.73 dB
+    shunt  +5 %, series  -5 % : S11 =  -27.50 dB
+    shunt  +5 %, series  +0 % : S11 =  -27.64 dB
+    shunt  +5 %, series  +5 % : S11 =  -22.08 dB
+    -> worst at +/-5 %: -22.08 dB (shunt +5 %, series +5 %)
+    shunt -10 %, series -10 % : S11 =  -16.75 dB
+    shunt -10 %, series  +0 % : S11 =  -21.64 dB
+    shunt -10 %, series +10 % : S11 =  -21.59 dB
+    shunt  +0 %, series -10 % : S11 =  -20.74 dB
+    shunt  +0 %, series +10 % : S11 =  -20.74 dB
+    shunt +10 %, series -10 % : S11 =  -21.45 dB
+    shunt +10 %, series  +0 % : S11 =  -21.64 dB
+    shunt +10 %, series +10 % : S11 =  -15.95 dB
+    -> worst at +/-10 %: -15.95 dB (shunt +10 %, series +10 %)
+  L-net 2: shunt L 7.202 nH, series C 0.719 pF
+    shunt  -5 %, series  -5 % : S11 =  -20.76 dB
+    shunt  -5 %, series  +0 % : S11 =  -25.47 dB
+    shunt  -5 %, series  +5 % : S11 =  -26.61 dB
+    shunt  +0 %, series  -5 % : S11 =  -26.29 dB
+    shunt  +0 %, series  +5 % : S11 =  -27.16 dB
+    shunt  +5 %, series  -5 % : S11 =  -26.72 dB
+    shunt  +5 %, series  +0 % : S11 =  -26.34 dB
+    shunt  +5 %, series  +5 % : S11 =  -22.07 dB
+    -> worst at +/-5 %: -20.76 dB (shunt -5 %, series -5 %)
+    shunt -10 %, series -10 % : S11 =  -14.14 dB
+    shunt -10 %, series  +0 % : S11 =  -19.02 dB
+    shunt -10 %, series +10 % : S11 =  -20.48 dB
+    shunt  +0 %, series -10 % : S11 =  -19.83 dB
+    shunt  +0 %, series +10 % : S11 =  -21.56 dB
+    shunt +10 %, series -10 % : S11 =  -20.69 dB
+    shunt +10 %, series  +0 % : S11 =  -20.75 dB
+    shunt +10 %, series +10 % : S11 =  -16.72 dB
+    -> worst at +/-10 %: -14.14 dB (shunt -10 %, series -10 %)
+
+Stub sensitivity at 2.4 GHz (S11 dB). Nominal includes the MLine lambda_g offset.
+Design         nominal   l-1mm   l+1mm   d-1mm   d+1mm   worst corner (both +/-1)
+Stub 1 open     -30.42  -19.42  -17.40  -18.77  -15.59     -12.63 (d+1, l+1 mm)
+              best S11 within +/-1 mm: length -0.25 mm -> -38.2 dB, position -0.20 mm -> -36.8 dB
+Stub 1 short    -35.68  -18.00  -18.21  -17.96  -16.04     -12.09 (d-1, l-1 mm)
+              best S11 within +/-1 mm: length -0.10 mm -> -39.3 dB, position -0.10 mm -> -49.2 dB
+Stub 2 open     -30.17  -20.76  -15.30  -18.73  -15.27     -10.47 (d+1, l+1 mm)
+              best S11 within +/-1 mm: length -0.20 mm -> -35.8 dB, position -0.20 mm -> -40.0 dB
+Stub 2 short    -26.83  -22.13  -14.35  -19.18  -14.68      -9.97 (d+1, l+1 mm)
+              best S11 within +/-1 mm: length -0.35 mm -> -36.4 dB, position -0.25 mm -> -32.6 dB
+
+Flags
+  - MLine lambda_g at 2.4 GHz is 90.81 mm vs 91.32 mm used for the stub design (-0.55 %); stub designs are slightly detuned.

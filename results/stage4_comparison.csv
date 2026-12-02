@@ -1,0 +1,10 @@
+Method,Design,Details,S11 @2.4 GHz (dB),VSWR @2.4,Accepted power (%),Mismatch loss (dB),Delivered to antenna (%),S11 min (dB),f at S11 min (GHz),-10 dB BW (MHz),-10 dB BW (%),BW fL-fH (GHz),Sensitivity,Worst S11 sens. (dB)
+Unmatched,Unmatched,"patch edge, no matching",-4.01,4.41,60.27,2.199,60.27,-4.15,2.418,,,,n/a,
+L-network,L-net 1,"L 6.116 nH series, C 0.501 pF shunt",-303.78,1.0,100.0,0.0,100.0,-303.78,2.4,32.41,1.35,2.3838-2.4163,"worst S11 -22.1 dB @±5 %, -15.9 dB @±10 %",-15.95
+L-network,L-net 2,"C 0.719 pF series, L 7.202 nH shunt",-301.67,1.0,100.0,0.0,100.0,-301.67,2.4,32.4,1.35,2.3840-2.4164,"worst S11 -20.8 dB @±5 %, -14.1 dB @±10 %",-14.14
+Shunt stub,Stub 1 open,"d = 15.736 mm, open l = 30.851 mm",-30.42,1.062,99.91,0.004,99.44,-32.94,2.398,31.08,1.295,2.3837-2.4148,"worst S11 -17.4 dB @l±1 mm, -15.6 dB @d±1 mm, -12.6 dB both",-12.63
+Shunt stub,Stub 1 short,"d = 15.736 mm, short l = 8.022 mm",-35.68,1.033,99.97,0.001,99.71,-35.68,2.4,31.7,1.321,2.3836-2.4153,"worst S11 -18.0 dB @l±1 mm, -16.0 dB @d±1 mm, -12.1 dB both",-12.09
+Shunt stub,Stub 2 open,"d = 28.654 mm, open l = 14.807 mm",-30.17,1.064,99.9,0.004,99.4,-36.06,2.398,29.85,1.244,2.3837-2.4136,"worst S11 -15.3 dB @l±1 mm, -15.3 dB @d±1 mm, -10.5 dB both",-10.47
+Shunt stub,Stub 2 short,"d = 28.654 mm, short l = 37.636 mm",-26.83,1.095,99.79,0.009,99.04,-34.94,2.398,28.41,1.184,2.3838-2.4122,"worst S11 -14.4 dB @l±1 mm, -14.7 dB @d±1 mm, -10.0 dB both",-9.97
+L-network,"L-net 1 (QL=30, QC=100)","L 6.116 nH series, C 0.501 pF shunt, lossy parts",-29.2,1.072,99.88,0.005,92.6,,,34.06,1.419,,see ideal row,
+L-network,"L-net 2 (QL=30, QC=100)","C 0.719 pF series, L 7.202 nH shunt, lossy parts",-28.41,1.079,99.86,0.006,91.91,,,33.79,1.408,,see ideal row,
